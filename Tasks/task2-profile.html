@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Profile - Pallem Tejaswi</title>
+
+<style>
+
+/* Universal Selector */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7f6;
+    color: #333;
+}
+
+/* Element Selector */
+p {
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+/* ID Selector */
+#header {
+    background: #138a72;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    animation: fade 1s ease;
+}
+
+/* Class Selector */
+.container {
+    width: 85%;
+    max-width: 900px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0001;
+    animation: slide 0.8s ease;
+}
+
+/* Grouping Selector */
+h2, h3 {
+    color: #138a72;
+    margin-bottom: 15px;
+}
+
+/* Navigation */
+nav {
+    background: #105e50;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a8f0d9;
+}
+
+/* Descendant Selector */
+.container p {
+    font-size: 16px;
+}
+
+/* Child Selector */
+.container > h2 {
+    border-bottom: 2px solid #138a72;
+    padding-bottom: 8px;
+}
+
+/* Adjacent Sibling Selector */
+h2 + p {
+    color: #555;
+}
+
+/* General Sibling Selector */
+h2 ~ p {
+    padding: 3px;
+}
+
+/* Attribute Selector */
+input[type="text"] {
+    border: 2px solid #138a72;
+}
+
+/* Pseudo Classes */
+button:hover {
+    background: #105e50;
+    transform: translateY(-3px);
+}
+
+input:focus {
+    outline: 2px solid #138a72;
+}
+
+ul li:first-child {
+    color: green;
+}
+
+ul li:last-child {
+    color: #138a72;
+}
+
+ul li:nth-child(2) {
+    color: blue;
+}
+
+/* Pseudo Elements */
+.about::first-letter {
+    font-size: 28px;
+    color: #138a72;
+    font-weight: bold;
+}
+
+.about::first-line {
+    font-weight: bold;
+}
+
+.skills::before {
+    content: "★ ";
+    color: orange;
+}
+
+.skills::after {
+    content: " ✓";
+    color: green;
+}
+
+/* Profile Initials */
+.profile {
+    width: 110px;
+    height: 110px;
+    background: #138a72;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+    margin: 15px auto;
+    transition: 0.4s;
+}
+
+.profile:hover {
+    transform: rotate(10deg) scale(1.1);
+}
+
+/* Form */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+}
+
+button {
+    background: #138a72;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+a {
+    color: #138a72;
+}
+
+footer {
+    background: #105e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Animations */
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header id="header">
+    <div class="profile">PT</div>
+    <h1>Pallem Tejaswi</h1>
+    <p>Information Technology Student | Aspiring Frontend Developer</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="about">
+    <h2>About Me</h2>
+    <p class="about">
+        Hello! I am Pallem Tejaswi, a final-year Information
+        Technology student. I am passionate about web development,
+        programming and learning new technologies.
+    </p>
+    <p>I am a quick learner and interested in building creative
+    and user-friendly websites.</p>
+</div>
+
+<div class="container" id="education">
+    <h2>Education</h2>
+    <h3>B.Tech - Information Technology</h3>
+    <p>Seshadri Rao Gudlavalleru Engineering College</p>
+    <p>CGPA: 9.06</p>
+    <p>Academic Year: 2022 - 2026</p>
+</div>
+
+<div class="container" id="skills">
+    <h2>Technical Skills</h2>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Java</li>
+        <li>Python</li>
+        <li>MySQL</li>
+        <li>React Basics</li>
+    </ul>
+</div>
+
+<div class="container" id="projects">
+    <h2>My Projects</h2>
+
+    <h3>EventSphere</h3>
+    <p>A web-based event management application.</p>
+
+    <h3>AI-Powered Ransomware Detection</h3>
+    <p>A machine learning-based project to detect ransomware
+    and support automated incident response.</p>
+</div>
+
+<div class="container">
+    <h2>My Interests</h2>
+    <p class="skills">Frontend Development</p>
+    <p class="skills">Learning New Technologies</p>
+    <p class="skills">Problem Solving</p>
+</div>
+
+<div class="container" id="contact">
+    <h2>Contact Me</h2>
+
+    <p>GitHub:
+        <a href="https://github.com/PallemTejaswi" target="_blank">
+            Visit GitHub
+        </a>
+    </p>
+
+    <p>LinkedIn:
+        <a href="https://linkedin.com/in/pallem-tejaswi-ab0393321"
+        target="_blank">Visit LinkedIn</a>
+    </p>
+
+    <h3>Send a Message</h3>
+
+    <form>
+        <input type="text" placeholder="Enter your name">
+        <input type="email" placeholder="Enter your email">
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<footer>
+    <p>© 2026 Pallem Tejaswi | Student Portfolio</p>
+    <p>Thank You for Visiting!</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Cards</title>
+    <h1 align="center";color: black;>Image cards</h1>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #6db9dc;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 30px;
+            width: 100%;
+            min-height: 90vh;
+            overflow-x: auto;
+            padding: 30px;
+        }
+
+        .card {
+            flex: 0 0 300px;
+            min-height: 400px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 180px;
+        }
+
+        .content h3 {
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1015/400/250">
+            <div class="content">
+                <h3>Mountain</h3>
+                <p>Beautiful mountain scenery.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1016/400/250">
+            <div class="content">
+                <h3>Nature</h3>
+                <p>Enjoy the beauty of nature.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1018/400/250">
+            <div class="content">
+                <h3>Landscape</h3>
+                <p>Explore beautiful landscapes.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1020/400/250">
+            <div class="content">
+                <h3>Wildlife</h3>
+                <p>Discover amazing wildlife.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1036/400/250">
+            <div class="content">
+                <h3>Forest</h3>
+                <p>Explore green forests.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2024/04/18/00/26/earth-8703270_1280.png">
+            <div class="content">
+                <h3>Earth</h3>
+                <p>lorem ipsum dolor sit amet.</p>
+            </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* combinator selectors  */
+        p+h1 {
+            color: red;
+            text-decoration-line: underline;
+        }
+
+        ol~p {
+            color: green;
+            text-decoration-line: underline;
+        }
+
+        ul p{
+            color: magenta;
+            background-color: yellow;
+        }
+
+        ol>li{
+            color:moccasin;
+            background-color: brown;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1> Ordered list</h1>
+    <ol>
+        <li> list items</li>
+        <li> list items</li>
+        <li> list items</li>
+        <li> list items</li>
+    </ol>
+    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ea nobis tempora quam. </p>
+    <h1>Unordered List</h1>
+    <ul>
+        <li>
+            <p>This is para present unordered list item</p>
+        </li>
+        <li> unordered list </li>
+        <li> unordered list </li>
+        <li> unordered list </li>
+    </ul>
+    <h1>This is heading one</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque itaque quis accusantium nemo hic at nostrum
+        adipisci commodi corporis ducimus, veniam blanditiis tenetur consectetur expedita. Consequatur perferendis
+        soluta explicabo cum.</p>
+</body>
+
+</html>
