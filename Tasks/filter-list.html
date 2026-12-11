@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Finder</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f5;
+            color: #263b35;
+        }
+
+        /* Navigation */
+        nav {
+            background: #2610bb;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        nav h2 {
+            font-size: 27px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #9af0c2;
+        }
+
+        /* Header */
+        .header {
+            background: #2610bb;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+        }
+
+        /* Main Section */
+        .main {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .main h2 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: #2610bb;
+        }
+
+        /* Search Box */
+        .search-box {
+            width: 100%;
+            padding: 20px;
+            font-size: 18px;
+            border: 2px solid #b8d5c7;
+            border-radius: 10px;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .search-box:focus {
+            border-color: #2610bb;
+        }
+
+        /* Filter Buttons */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .filters button {
+            padding: 12px 22px;
+            border: none;
+            background: #dcebe3;
+            color: #2610bb;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .filters button.active,
+        .filters button:hover {
+            background: #2610bb;
+            color: white;
+        }
+
+        /* Skill List */
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            padding: 17px 22px;
+            background: #2610bb;
+            color: white;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+        }
+
+        .skill-list {
+            background: white;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .skill {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 23px 22px;
+            border-bottom: 1px solid #e2eae5;
+            font-size: 19px;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: #eaf5ee;
+            padding-left: 32px;
+        }
+
+        .skill:last-child {
+            border-bottom: none;
+        }
+
+        .skill-name {
+            font-weight: 600;
+        }
+
+        .category {
+            background: #e0f1e7;
+            color: #2610bb;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        #message {
+            text-align: center;
+            padding: 25px;
+            color: red;
+            font-size: 18px;
+        }
+
+        /* About */
+        .about {
+            background: #e2eee7;
+            padding: 50px 15%;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .about h2 {
+            color: #2610bb;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #2610bb;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .skill {
+                font-size: 16px;
+                padding: 18px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>Skill Finder</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <section class="header" id="home">
+        <h1>Explore Your Skills</h1>
+        <p>Search and discover different technical skills in one place.</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="main" id="skills">
+
+        <h2>Available Skills</h2>
+
+        <input
+            type="text"
+            id="search"
+            class="search-box"
+            placeholder="Search skills by first letter or name..."
+        >
+
+        <div class="filters">
+            <button class="active" onclick="filterSkills('All',this)">All</button>
+            <button onclick="filterSkills('Frontend',this)">Frontend</button>
+            <button onclick="filterSkills('Programming',this)">Programming</button>
+            <button onclick="filterSkills('Database',this)">Database</button>
+            <button onclick="filterSkills('Tools',this)">Tools</button>
+        </div>
+
+        <div class="list-heading">
+            <span>Skill Name</span>
+            <span>Category</span>
+        </div>
+
+        <div class="skill-list" id="skillList">
+
+            <div class="skill" data-category="Frontend">
+                <span class="skill-name">HTML</span>
+                <span class="category">Frontend</span>
+            </div>
+
+            <div class="skill" data-category="Frontend">
+                <span class="skill-name">CSS</span>
+                <span class="category">Frontend</span>
+            </div>
+
+            <div class="skill" data-category="Frontend">
+                <span class="skill-name">JavaScript</span>
+                <span class="category">Frontend</span>
+            </div>
+
+            <div class="skill" data-category="Programming">
+                <span class="skill-name">Java</span>
+                <span class="category">Programming</span>
+            </div>
+
+            <div class="skill" data-category="Programming">
+                <span class="skill-name">Python</span>
+                <span class="category">Programming</span>
+            </div>
+
+            <div class="skill" data-category="Frontend">
+                <span class="skill-name">React</span>
+                <span class="category">Frontend</span>
+            </div>
+
+            <div class="skill" data-category="Frontend">
+                <span class="skill-name">Angular</span>
+                <span class="category">Frontend</span>
+            </div>
+
+            <div class="skill" data-category="Database">
+                <span class="skill-name">SQL</span>
+                <span class="category">Database</span>
+            </div>
+
+            <div class="skill" data-category="Database">
+                <span class="skill-name">MongoDB</span>
+                <span class="category">Database</span>
+            </div>
+
+            <div class="skill" data-category="Tools">
+                <span class="skill-name">Git</span>
+                <span class="category">Tools</span>
+            </div>
+
+            <div class="skill" data-category="Tools">
+                <span class="skill-name">GitHub</span>
+                <span class="category">Tools</span>
+            </div>
+
+            <div class="skill" data-category="Programming">
+                <span class="skill-name">Spring Boot</span>
+                <span class="category">Programming</span>
+            </div>
+
+            <div class="skill" data-category="Frontend">
+                <span class="skill-name">Bootstrap</span>
+                <span class="category">Frontend</span>
+            </div>
+
+            <div class="skill" data-category="Database">
+                <span class="skill-name">MySQL</span>
+                <span class="category">Database</span>
+            </div>
+
+        </div>
+
+        <p id="message"></p>
+
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About Skill Finder</h2>
+        <p>
+            Skill Finder helps users search and explore various
+            technical skills. Enter a letter or skill name in the
+            search box and find matching skills instantly.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Skill Finder | Learn New Skills Every Day</p>
+        <p>Contact: skills@example.com</p>
+    </footer>
+
+    <script>
+
+        let search = document.getElementById("search");
+        let skills = document.querySelectorAll(".skill");
+        let message = document.getElementById("message");
+
+        let selectedCategory = "All";
+
+        function displaySkills() {
+
+            let value = search.value.toLowerCase();
+            let count = 0;
+
+            skills.forEach(function(skill) {
+
+                let name = skill.querySelector(".skill-name")
+                               .textContent.toLowerCase();
+
+                let category = skill.dataset.category;
+
+                let searchMatch = name.startsWith(value);
+
+                let categoryMatch =
+                    selectedCategory === "All" ||
+                    category === selectedCategory;
+
+                if (searchMatch && categoryMatch) {
+                    skill.style.display = "flex";
+                    count++;
+                } else {
+                    skill.style.display = "none";
+                }
+
+            });
+
+            message.textContent =
+                count === 0 ? "No matching skills found!" : "";
+
+        }
+
+        search.addEventListener("input", displaySkills);
+
+        function filterSkills(category, button) {
+
+            selectedCategory = category;
+
+            document.querySelectorAll(".filters button")
+                .forEach(function(btn) {
+                    btn.classList.remove("active");
+                });
+
+            button.classList.add("active");
+
+            displaySkills();
+        }
+
+    </script>
+
+</body>
+</html>
